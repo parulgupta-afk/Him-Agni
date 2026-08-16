@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
 from pathlib import Path
 from typing import Protocol
 
@@ -69,5 +70,6 @@ class SampleIngestionJob:
         return LayerOutput(variable=variable, array_path=array_path, metadata_path=metadata_path)
 
     def _rng(self, date: str, salt: str) -> np.random.Generator:
-        seed = abs(hash((date, salt, self.config.region.name))) % (2**32)
+        seed_text = f"{date}:{salt}:{self.config.region.name}".encode("utf-8")
+        seed = int.from_bytes(hashlib.sha256(seed_text).digest()[:8], "big") % (2**32)
         return np.random.default_rng(seed)

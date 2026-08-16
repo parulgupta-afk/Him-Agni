@@ -1,8 +1,9 @@
 from .sample import SampleProvider
 from .gee import GEEProvider
 
+
 def build_providers(cfg):
-    mode = cfg["processing"].get("provider_mode", "sample").lower()
+    mode = cfg.processing.provider_mode.lower()
     if mode == "sample":
         return [SampleProvider()]
     if mode == "gee":
