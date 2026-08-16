@@ -1,41 +1,50 @@
-# Him-Agni
+# Him-Agni — Phase 1: Multi-Sensor Data Ingestion
 
-Phase 1 builds the multi-sensor ingestion and geospatial data foundation for Him-Agni.
+This package is a clean Phase-1 foundation for Him-Agni.
 
-This repository currently includes:
+It includes:
+- configurable Himachal Pradesh ROI
+- 128x128 daily grid definition
+- provider abstraction
+- deterministic sample mode
+- Google Earth Engine collection definitions for Sentinel-2, Sentinel-1, Sentinel-5P and SRTM
+- provenance metadata
+- scientific range tests
+- clear separation between satellite observations and ground-station observations
 
-- Configurable Himachal Pradesh ROI and 128 x 128 grid settings.
-- Independently retryable ingestion jobs for Sentinel-2, Sentinel-1, Sentinel-5P, fire, weather, DEM, and CPCB/OpenAQ-style observations.
-- Quality/provenance metadata for every standardized daily layer.
-- Spatial and temporal alignment into a Him-Agni data cube.
-- Google Earth Engine scripts for the satellite/terrain exports.
-- Automated tests for shapes, ranges, metadata, and cube assembly.
+## Run sample mode
 
-The Python pipeline uses deterministic sample data by default so Phase 1 can be tested without live credentials. Live provider adapters can be added behind the same job interfaces.
-
-## Quick Start
-
-```powershell
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+# Windows: .venv\Scripts\activate
+# Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 python -m him_agni.cli run-phase1 --date 2026-08-10
 pytest
 ```
 
-Outputs are written under `data/`:
+Sample mode is deliberately deterministic and is NOT scientific data.
 
-- `data/raw/`
-- `data/processed/`
-- `data/cubes/`
-- `data/metadata/`
+## Live GEE mode
 
-## Configuration
+Authenticate Earth Engine in your own environment:
 
-Edit `config/regions.yaml` to change the active region, bounding box, grid size, date, or provider mode.
+```bash
+earthengine authenticate
+```
 
-## Phase 1 Definition Of Done
+Then set `provider_mode: gee` and your GEE/GCP project in `config/regions.yaml`.
 
-For one date and the Himachal Pradesh ROI, the pipeline can produce a standardized 128 x 128 daily cube with:
+Important: the current live adapter builds server-side Earth Engine images. It is a real collection-processing foundation, but live Phase 1 is NOT complete until those images are explicitly exported/downloaded and materialized into the canonical cube.
 
-`ndvi`, `ndwi`, `nbr`, `vv`, `vh`, `vv_vh_ratio`, `hcho`, `no2`, `co`, `temperature`, `humidity`, `wind_u`, `wind_v`, `wind_speed`, `wind_direction`, `elevation`, `slope`, `aspect`, `fire_confidence`, `fire_frp`, `pm25_ground`, and `no2_ground`.
+## Phase-1 target features
+
+ndvi, ndwi, nbr, vv, vh, vv_vh_ratio, hcho, no2, co,
+temperature, humidity, wind_u, wind_v, wind_speed, wind_direction,
+elevation, slope, aspect, fire_confidence, fire_frp
+
+Ground observations should remain point data until a later spatio-temporal collocation step.
+
+## Scientific note
+
+Sentinel-5P atmospheric observations are not direct surface AQI measurements. Surface-level prediction/validation belongs to later phases.

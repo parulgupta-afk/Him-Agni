@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+data/raw/
+data/live/
+data/exports/
+*.tif
+*.tiff
+*.nc
+*.zarr/

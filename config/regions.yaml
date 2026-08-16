@@ -11,13 +11,19 @@ region:
 grid:
   width: 128
   height: 128
+  crs: EPSG:4326
 
 processing:
   temporal_resolution: daily
   processing_version: v1.0
   default_date: 2026-08-10
   provider_mode: sample
+  gee_project: null
 
 quality:
-  max_missing_fraction: 0.25
-  max_cloud_percentage: 40.0
+  max_cloud_percentage: 80
+  valid_fraction_minimum: 0.50
+
+paths:
+  output_dir: data/cubes
+  sample_dir: data/sample
