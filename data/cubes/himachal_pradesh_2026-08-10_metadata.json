@@ -1,36 +1,13 @@
 {
   "region": "himachal_pradesh",
   "date": "2026-08-10",
-  "shape": [
-    22,
-    128,
-    128
-  ],
-  "layout": "channels,height,width",
-  "variables": [
-    "ndvi",
-    "ndwi",
-    "nbr",
-    "vv",
-    "vh",
-    "vv_vh_ratio",
-    "hcho",
-    "no2",
-    "co",
-    "temperature",
-    "humidity",
-    "wind_u",
-    "wind_v",
-    "wind_speed",
-    "wind_direction",
-    "elevation",
-    "slope",
-    "aspect",
-    "fire_confidence",
-    "fire_frp",
-    "pm25_ground",
-    "no2_ground"
-  ],
-  "missing_variables": [],
-  "processing_version": "v1.0"
+  "processing_version": "v1.1",
+  "created_at_utc": "2026-08-16T11:25:12.514298+00:00",
+  "providers": {
+    "sample": {
+      "status": "SUCCESS",
+      "mode": "synthetic",
+      "error": null
+    }
+  }
 }
