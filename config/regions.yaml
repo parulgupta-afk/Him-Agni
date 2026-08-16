@@ -1,0 +1,23 @@
+region:
+  name: himachal_pradesh
+  display_name: Himachal Pradesh
+  crs: EPSG:4326
+  bbox:
+    min_lat: 30.35
+    max_lat: 33.30
+    min_lon: 75.55
+    max_lon: 79.05
+
+grid:
+  width: 128
+  height: 128
+
+processing:
+  temporal_resolution: daily
+  processing_version: v1.0
+  default_date: 2026-08-10
+  provider_mode: sample
+
+quality:
+  max_missing_fraction: 0.25
+  max_cloud_percentage: 40.0

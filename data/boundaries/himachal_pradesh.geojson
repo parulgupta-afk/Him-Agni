@@ -1,0 +1,26 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "state": "Himachal Pradesh",
+        "district": null,
+        "forest_division": null,
+        "source": "approximate_bbox_phase1"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [75.55, 30.35],
+            [79.05, 30.35],
+            [79.05, 33.30],
+            [75.55, 33.30],
+            [75.55, 30.35]
+          ]
+        ]
+      }
+    }
+  ]
+}

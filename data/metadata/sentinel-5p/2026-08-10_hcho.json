@@ -1,0 +1,17 @@
+{
+  "source": "Sentinel-5P",
+  "variable": "hcho",
+  "region": "himachal_pradesh",
+  "date": "2026-08-10",
+  "crs": "EPSG:4326",
+  "width": 128,
+  "height": 128,
+  "spatial_resolution": "standardized_128_grid",
+  "temporal_resolution": "daily",
+  "processing_version": "v1.0",
+  "quality": "PASS",
+  "quality_flag": "GOOD",
+  "missing_fraction": 0.0,
+  "cloud_percentage": null,
+  "provider_mode": "sample"
+}
