@@ -4,27 +4,28 @@ import numpy as np
 from scipy.io import netcdf_file
 
 
+REQUIRED_PHASE1_VARIABLES = (
+    "ndvi",
+    "ndwi",
+    "nbr",
+    "vv",
+    "vh",
+    "vv_vh_ratio",
+    "hcho",
+    "no2",
+    "co",
+    "elevation",
+    "slope",
+    "aspect",
+)
+
+
 def build_daily_cube(date, outputs, cfg):
     outdir = Path(cfg.paths.output_dir)
     outdir.mkdir(parents=True, exist_ok=True)
 
     path = outdir / f"{cfg.region.name}_{date}.nc"
     arrays = {}
-
-    required = [
-        "ndvi",
-        "ndwi",
-        "nbr",
-        "vv",
-        "vh",
-        "vv_vh_ratio",
-        "hcho",
-        "no2",
-        "co",
-        "elevation",
-        "slope",
-        "aspect",
-    ]
 
     mode = "unknown"
 
@@ -47,7 +48,7 @@ def build_daily_cube(date, outputs, cfg):
             for band, arr in zip(src["bands"], src["data"]):
                 arrays[band] = arr
 
-        missing = [v for v in required if v not in arrays]
+        missing = [v for v in REQUIRED_PHASE1_VARIABLES if v not in arrays]
 
         if missing:
             raise RuntimeError(
