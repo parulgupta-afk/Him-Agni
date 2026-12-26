@@ -1,6 +1,7 @@
 from pathlib import Path
 from dataclasses import asdict
 from fastapi import FastAPI, HTTPException
+from .alignment.temporal import parse_daily_date
 from .config import load_config
 from .pipeline import run_phase1
 
@@ -18,6 +19,11 @@ def config():
 
 @app.post("/phase1/run")
 def run(date: str | None = None):
+    if date is not None:
+        try:
+            parse_daily_date(date)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
     try:
         return run_phase1(date)
     except Exception as exc:
@@ -25,6 +31,10 @@ def run(date: str | None = None):
 
 @app.get("/cube/{date}")
 def cube(date: str):
+    try:
+        parse_daily_date(date)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
     c = load_config()
     path = Path(c.paths.output_dir) / f"{c.region.name}_{date}.nc"
     if not path.exists():
