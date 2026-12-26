@@ -21,7 +21,7 @@ def save_array(path: str | Path, array: np.ndarray) -> Path:
 
 
 def load_array(path: str | Path) -> np.ndarray:
-    return np.load(Path(path))
+    return np.load(Path(path), allow_pickle=False)
 
 
 def save_json(path: str | Path, payload: dict[str, Any]) -> Path:
