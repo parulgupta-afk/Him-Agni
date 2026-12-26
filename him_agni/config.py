@@ -55,6 +55,10 @@ class QualityConfig:
     max_cloud_percentage: float
     valid_fraction_minimum: float
 
+    def __post_init__(self) -> None:
+        if not (0.0 <= self.valid_fraction_minimum <= 1.0):
+            raise ValueError("valid_fraction_minimum must be between 0.0 and 1.0")
+
     @property
     def max_missing_fraction(self) -> float:
         return 1.0 - self.valid_fraction_minimum
