@@ -30,7 +30,9 @@ VALID_RANGES: dict[str, tuple[float, float]] = {
 
 
 def missing_fraction(array: np.ndarray) -> float:
-    return float(np.isnan(array).sum() / array.size)
+    if array.size == 0:
+        return 1.0
+    return float((~np.isfinite(array)).sum() / array.size)
 
 
 def range_is_valid(variable: str, array: np.ndarray) -> bool:
