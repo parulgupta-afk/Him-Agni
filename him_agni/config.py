@@ -36,6 +36,10 @@ class GridConfig:
     height: int
     crs: str
 
+    def __post_init__(self) -> None:
+        if self.width <= 0 or self.height <= 0:
+            raise ValueError("Grid width and height must be positive integers")
+
 
 @dataclass(frozen=True)
 class ProcessingConfig:
