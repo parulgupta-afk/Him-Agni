@@ -1,3 +1,4 @@
+from .alignment.temporal import parse_daily_date
 from .config import load_config
 from .providers.factory import build_providers
 from .cube.builder import build_daily_cube
@@ -7,6 +8,7 @@ from .provenance.metadata import write_run_metadata
 def run_phase1(date=None):
     cfg = load_config()
     date = date or cfg.processing.default_date
+    parse_daily_date(date)
     providers = build_providers(cfg)
     outputs, failed = {}, []
     for provider in providers:
