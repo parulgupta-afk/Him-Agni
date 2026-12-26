@@ -1,4 +1,5 @@
 import argparse
+from .alignment.temporal import parse_daily_date
 from .pipeline import run_phase1
 def main():
     parser = argparse.ArgumentParser(description="Him-Agni Phase 1")
@@ -6,6 +7,8 @@ def main():
     p = sub.add_parser("run-phase1")
     p.add_argument("--date", default=None)
     args = parser.parse_args()
+    if args.date is not None:
+        parse_daily_date(args.date)
     result = run_phase1(args.date)
     print(f"Status: {result['status']}")
     print(f"Cube: {result.get('cube_path')}")
