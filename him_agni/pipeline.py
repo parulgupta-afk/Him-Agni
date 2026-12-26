@@ -11,7 +11,10 @@ def run_phase1(date=None):
     outputs, failed = {}, []
     for provider in providers:
         try:
-            outputs[provider.name] = provider.ingest(date, cfg)
+            result = provider.ingest(date, cfg)
+            outputs[provider.name] = result
+            if result.get("status") == "FAILED":
+                failed.append(provider.name)
         except Exception as exc:
             failed.append(provider.name)
             outputs[provider.name] = {"status": "FAILED",
@@ -23,3 +26,4 @@ def run_phase1(date=None):
             "cube_path": str(cube_path),
             "metadata_path": str(metadata_path),
             "failed_jobs": failed}
+
