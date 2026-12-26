@@ -1,5 +1,21 @@
+import time
+
 import requests
 from rasterio.io import MemoryFile
+
+
+def _download_bytes(url, timeout=300, retries=3, backoff=2.0):
+    last_exc = None
+    for attempt in range(retries):
+        try:
+            response = requests.get(url, timeout=timeout)
+            response.raise_for_status()
+            return response.content
+        except requests.RequestException as exc:
+            last_exc = exc
+            if attempt < retries - 1:
+                time.sleep(backoff * (2 ** attempt))
+    raise last_exc
 
 
 def _roi(ee, cfg):
@@ -155,10 +171,9 @@ def _materialize(ee, image, date, cfg):
         }
     )
 
-    response = requests.get(url, timeout=300)
-    response.raise_for_status()
+    content = _download_bytes(url, timeout=300)
 
-    with MemoryFile(response.content) as mem:
+    with MemoryFile(content) as mem:
         with mem.open() as src:
             return {
                 "bands": band_names,
