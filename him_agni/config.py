@@ -17,6 +17,10 @@ class BBox:
     min_lon: float
     max_lon: float
 
+    def __post_init__(self) -> None:
+        if self.min_lat >= self.max_lat or self.min_lon >= self.max_lon:
+            raise ValueError("Invalid bbox: min coordinates must be less than max coordinates")
+
 
 @dataclass(frozen=True)
 class RegionConfig:
