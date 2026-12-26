@@ -3,7 +3,7 @@ from .gee import GEEProvider
 
 
 def build_providers(cfg):
-    mode = cfg.processing.provider_mode.lower()
+    mode = cfg.processing.provider_mode.strip().lower()
     if mode == "sample":
         return [SampleProvider()]
     if mode == "gee":
